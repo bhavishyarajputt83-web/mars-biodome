@@ -29,6 +29,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Build and include the 3D simulator
+        working-directory: biodome-3d
+        run: |
+          npm ci
+          npm run build
+          test -s dist/index.html
+          mkdir -p ../dist/biodome-3d
+          cp -R dist/. ../dist/biodome-3d/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
