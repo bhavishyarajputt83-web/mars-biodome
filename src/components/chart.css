@@ -1,0 +1,156 @@
+/* Mars Biodome chart styles. Prefix: mb-chart-  (imported by App, not by Chart.tsx) */
+
+.mb-chart {
+  margin: 0;
+  padding: 14px 16px 10px;
+  background: #1c2128;
+  border: 1px solid #2c333d;
+  border-radius: 14px;
+  color: #e8ecf0;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.mb-chart-title {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  margin-bottom: 8px;
+}
+
+.mb-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 13px;
+  color: #c7d3dc;
+}
+.mb-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.mb-chart-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  border: 0 solid transparent;
+  flex: none;
+}
+.mb-chart-swatch.is-dashed {
+  height: 0;
+  border-top: 3px dashed;
+  border-radius: 0;
+}
+.mb-chart-swatch.is-shutdown {
+  width: 0;
+  height: 16px;
+  border-left: 3px dashed #e5484d;
+  border-radius: 0;
+}
+
+.mb-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mb-chart-grid {
+  stroke: #2c333d;
+  stroke-width: 1;
+}
+.mb-chart-axis {
+  stroke: #5a6673;
+  stroke-width: 1.4;
+}
+.mb-chart-tick {
+  fill: #9db0bf;
+  font: 12px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.mb-chart-axis-label {
+  fill: #c7d3dc;
+  font: 600 12.5px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.mb-chart-shutdown {
+  stroke: #e5484d;
+  stroke-width: 2.2;
+  stroke-dasharray: 6 5;
+}
+.mb-chart-shutdown-label {
+  fill: #ff8a8e;
+  font: 600 12px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.mb-chart-point {
+  stroke: #1c2128;
+  stroke-width: 1.2;
+}
+.mb-chart-empty {
+  fill: #5a6673;
+  font-size: 20px;
+}
+
+/* --- data table ---------------------------------------------------------- */
+.mb-chart-details { margin-top: 4px; }
+.mb-chart-summary {
+  cursor: pointer;
+  color: #9db0bf;
+  font-size: 13px;
+  padding: 6px 2px;
+  border-radius: 6px;
+}
+.mb-chart-summary:hover { color: #e8ecf0; }
+.mb-chart-summary:focus-visible {
+  outline: 2px solid #35c4dc;
+  outline-offset: 2px;
+}
+.mb-chart-table-wrap {
+  max-height: 260px;
+  overflow: auto;
+  margin-top: 6px;
+  border: 1px solid #2c333d;
+  border-radius: 10px;
+}
+.mb-chart-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mb-chart-table th,
+.mb-chart-table td {
+  padding: 6px 10px;
+  text-align: right;
+  border-bottom: 1px solid #262d36;
+  white-space: nowrap;
+}
+.mb-chart-table thead th {
+  position: sticky;
+  top: 0;
+  background: #232a33;
+  color: #e8ecf0;
+  font-weight: 650;
+}
+.mb-chart-table tbody th {
+  color: #9db0bf;
+  font-weight: 550;
+}
+.mb-chart-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
+
+.mb-chart-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-chart * { transition: none !important; }
+}
