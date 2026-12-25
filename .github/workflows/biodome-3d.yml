@@ -1,0 +1,55 @@
+name: Mars Biodome 3D
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'biodome-3d/**'
+      - '.github/workflows/biodome-3d.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify model and build
+        id: project
+        shell: bash
+        run: |
+          set -eu
+          if [ -f biodome-3d/package.json ]; then cd biodome-3d; fi
+          for art in public/media/*.svg; do
+            grep -q '</svg>' "$art"
+            test "$(wc -c < "$art")" -gt 700000
+          done
+          npm ci
+          npm test
+          npm run build
+          npm run portable
+          echo "dist=$PWD/dist" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mars-Biodome-offline
+          path: ${{ steps.project.outputs.dist }}/Mars-Biodome.html
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v3
+        if: vars.PUBLISH_BIODOME_3D == 'true' && github.ref == 'refs/heads/main'
+        with:
+          path: ${{ steps.project.outputs.dist }}
+  deploy:
+    if: vars.PUBLISH_BIODOME_3D == 'true' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
